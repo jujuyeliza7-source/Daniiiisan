@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor, Dani</title>
+    <style>
+        /* Diseño Sobrio y Elegante (Sin Rosado) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Contenedor Principal Animado */
+        .card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 2px solid #38bdf8;
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.15), 
+                        inset 0 0 20px rgba(56, 189, 248, 0.05);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+            transform-style: preserve-3d;
+            animation: floating 6s ease-in-out infinite;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotateX(1deg) rotateY(1deg); }
+            50% { transform: translateY(-12px) rotateX(-1deg) rotateY(-1deg); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .intro-text {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* El Gran Botón de Energía y Contención */
+        .btn-trigger {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            border: none;
+            outline: none;
+            color: #ffffff;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(2, 132, 199, 0.5);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-trigger:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+
+        .btn-trigger:active {
+            transform: scale(0.95) translateY(1px);
+        }
+
+        /* Contenedor de Frases Secuenciales */
+        .text-display-box {
+            margin-top: 35px;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .phrase-slide {
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.3rem;
+            line-height: 1.6;
+            font-weight: 600;
+            color: #cbd5e1;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .phrase-slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Resaltados específicos y potentes */
+        .highlight-gold {
+            color: #fbbf24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+            font-weight: 800;
+        }
+
+        .highlight-cyan {
+            color: #22d3ee;
+            font-weight: 800;
+        }
+
+        .lema-final {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #f1f5f9;
+            border-top: 1px solid rgba(56, 189, 248, 0.3);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* Lluvia de partículas en ráfaga */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            font-size: 24px;
+            opacity: 0;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate3d(var(--x), var(--y), 0) scale(var(--s)) rotate(var(--r));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <h1>Para Mi Dani</h1>
+        <p class="intro-text" id="introText">Sé que estás desanimado, mi amor. Pero acá estoy yo. Presioná el botón para recibir todo lo que tengo para darte hoy.</p>
+        
+        <button class="btn-trigger" id="actionBtn" onclick="startExperience()">Apretá Acá, Amor</button>
+
+        <div class="text-display-box">
+            <div class="phrase-slide" id="p1">¡Acá van miles de <span class="highlight-cyan">besos enormes</span> para calmar la mente! 💙</div>
+            <div class="phrase-slide" id="p2">Te mando el abrazo más apretado del mundo. <span class="highlight-gold">Sentime ahí con vos.</span></div>
+            <div class="phrase-slide" id="p3">Tenés absolutamente todo mi apoyo. <span class="highlight-cyan">No estás solo, nunca.</span></div>
+            <div class="phrase-slide" id="p4">Estás conmigo, pase lo que pase, espalda con espalda. 💪</div>
+            <div class="phrase-slide" id="p5" style="width:100%;">
+                <span class="highlight-gold">¡Somos uno solo contra todos!</span><br>
+                <div class="lema-final">Juntos a la par lo lograremos ⚡</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 5;
+        let isAnimating = false;
+
+        function startExperience() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            // Cambiar dinámicamente el texto del botón y esconder la intro original
+            document.getElementById('introText').style.display = 'none';
+            const btn = document.getElementById('actionBtn');
+            btn.innerText = "Dame más fuerza";
+
+            // Generar una explosión masiva de partículas visuales animadas
+            launchParticles(60);
+
+            // Manejo de la secuencia de frases
+            if (currentStep > 0) {
+                document.getElementById(`p${currentStep}`).classList.remove('active');
+            }
+
+            currentStep++;
+            if (currentStep > totalSteps) {
+                currentStep = 1; // Reinicia la secuencia para que pueda leerlas infinitamente
+            }
+
+            setTimeout(() => {
+                document.getElementById(`p${currentStep}`).classList.add('active');
+                isAnimating = false;
+            }, 150);
+
+            // Efecto de impacto visual en la tarjeta contenedora al presionar
+            const card = document.getElementById('mainCard');
+            card.style.transform = 'scale(1.03) rotateX(-3deg)';
+            card.style.borderColor = '#fbbf24';
+            card.style.boxShadow = '0 0 50px rgba(251, 191, 36, 0.4)';
+            
+            setTimeout(() => {
+                card.style.transform = '';
+                card.style.borderColor = '#38bdf8';
+                card.style.boxShadow = '0 0 40px rgba(56, 189, 248, 0.15)';
+            }, 400);
+        }
+
+        function launchParticles(count) {
+            const elements = ['💙', '⚡', '✨', '💪', '👑'];
+            const btn = document.getElementById('actionBtn');
+            const rect = btn.getBoundingClientRect();
+            
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.innerText = elements[Math.floor(Math.random() * elements.length)];
+                
+                p.style.left = `${originX}px`;
+                p.style.top = `${originY}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 280; 
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance - (Math.random() * 150); 
+                const rotation = 90 + Math.random() * 360;
+                const scale = 0.6 + Math.random() * 1.2;
+
+                p.style.setProperty('--x', `${x}px`);
+                p.style.setProperty('--y', `${y}px`);
+                p.style.setProperty('--r', `${rotation}deg`);
+                p.style.setProperty('--s', scale);
+
+                const duration = 1.5 + Math.random() * 1.5;
+                p.style.animation = `explode ${duration}s cubic-bezier(0.1, 0.8, 0.3, 1) forwards`;
+
+                document.body.appendChild(p);
+
+                setTimeout(() => {
+                    p.remove();
+                }, duration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
